@@ -10,7 +10,9 @@ _**Note:** angle brackets "<>" denotes a description or list of sub-commands, th
 
 `-nosum`: do not print a summary of the test
 
-`-f <filename>`: export the results summary to a specified text file.
+`-f <filename>`: export the results summary to a specified text file, will overwrite file if file already exists.
+
+`-fappend <filename>`: append the result summary to a specified file, will create new file if file doesn't exist.
 
 `-prm <none, indicate, detail>`: configure the methods for indicating a test has passed.
 - none: do not indicate a test has passed
