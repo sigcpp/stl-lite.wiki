@@ -1,8 +1,8 @@
 ## Command Line Options for Configuring the Test Driver
 
-_Commands can be typed in any order, all commands must have a hyphen "-" preceding them._
+_Commands can be typed in any order; all commands must have a hyphen "-" preceding them._
 
-_Note: angle brackets "<>" denotes a description or list of sub-commands, the angle brackets should be ignored in the actual execution of the command._
+_**Note:** angle brackets "<>" denotes a description or list of sub-commands, the angle brackets should be left out in the actual execution of the command._
 
 -nosum: do not print a summary of the test
 
