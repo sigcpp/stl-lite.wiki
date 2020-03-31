@@ -54,7 +54,7 @@ _**Note:** angle brackets "<>" denotes a description or list of sub-commands, th
     ..........
     ```
 
-* Commands: `-f <filename` or `-fo <filename>`
+* Commands: `-f <filename>` or `-fo <filename>`
 
     * Example commands: `array-test.exe -f $exe` or `array-test.exe -fo $exe`
     
