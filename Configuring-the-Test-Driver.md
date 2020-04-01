@@ -66,7 +66,7 @@ command line given the example executable `array-test.exe`, followed by the an
 example result. In practice, substitute `array-text.exe` with the name of
 your executable._
 
-* Control the pass report mode: `-p <detail, indicate, none>`
+* Control how passed tests are indicated: `-p <detail, indicate, none>`
 
     * Command line: `array-test.exe -p detail`
 
