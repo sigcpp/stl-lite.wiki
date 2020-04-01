@@ -220,7 +220,7 @@ The annotations call out the different parts the driver outputs.
 
 * Command: -ht <header text>
 
-    * Example command: `array-test.exe -ht Results of array-test` or `array-test.exe -ht Results of $exe`
+    * Example command: `array-test.exe -ht "Results of array-test"` 
 
     * Example result:
     ```
@@ -230,3 +230,4 @@ The annotations call out the different parts the driver outputs.
     Tests passed: 10
     Tests failed: 0
     ```
+    The test driver produces the same result if the command line is: `array-test.exe -ht "Results of $exe"`
