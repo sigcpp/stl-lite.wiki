@@ -139,7 +139,7 @@ your executable._
 
 
 * Control # of failures allowed before program aborts on next failure: 
-`-t <# of failed tests allowed>`
+`-t <# of allowed failures>`
 
     * Command line: `array-test.exe` <-- uses default threshold of 0
     
