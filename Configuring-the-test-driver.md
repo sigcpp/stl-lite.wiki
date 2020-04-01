@@ -38,7 +38,7 @@ The annotations call out the different parts the driver outputs.
     * indicate: print a dot for each passed test. This is the default pass report mode.
     * detail: print a short summary for each passed test which includes the test #, its status (pass) and hint.
 
-* `-t <# of failed tests allowed>`: set the threshold for failed tests allowed before the test driver aborts. Default threshold is 0.
+* `-t <# of failed tests allowed>`: set the threshold for failed tests allowed before the test driver aborts. Default threshold is 0. That is, by default, the driver stops when the first test fails.
 
 * `-h <yes, no>`: denotes if a header should be printed at the start of a test. The default is to print the header. The default text to print is `Running <exe file name>`, where `<exe file name>` is the name of the executable file.
 
