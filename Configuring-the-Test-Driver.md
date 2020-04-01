@@ -2,6 +2,8 @@
 
 ## Overview
 
+This section will describe all of the command line arguments for controlling the output and functionality of the test driver.
+
 _Commands can be typed in any order; all commands must have a hyphen "-" 
 preceding them._
 
@@ -124,20 +126,6 @@ your executable._
     ..........
     ```
 
-* Write output to a specified file: `-f <filename>` or `-fo <filename>`
-
-    * Command line: `array-test.exe -f $exe` or `array-test.exe 
-    -fo $exe`
-    
-        * Name of output file: `array-test.out`
-
-    * Command line: `array-test.exe -f array-test-results.txt` 
-   
-       or `array-test.exe -fo array-test-results.txt`
-    
-        * Name of output file: `array-test-results.txt`
-
-
 * Control # of failures allowed before program aborts on next failure: 
 `-t <# of allowed failures>`
 
@@ -152,6 +140,7 @@ your executable._
     Tests passed: 3
     Tests failed: 1
     Tests stopped after 1 failure(s)
+    ```
 
     * Command line: `array-test.exe -t 3`
 
