@@ -106,7 +106,7 @@ your executable._
     Tests failed: 0
     ```
 
-* Control summary output: `-s <yes, no>`
+* Control whether the summary is printed: `-s <yes, no>`
 
     * Command line: `array-test.exe -s yes`
 
