@@ -138,7 +138,7 @@ your executable._
         * Name of output file: `array-test-results.txt`
 
 
-* Control # of failed tests allowed before program aborts on next failure: 
+* Control # of failures allowed before program aborts on next failure: 
 `-t <# of failed tests allowed>`
 
     * Command line: `array-test.exe` <-- uses default threshold of 0
