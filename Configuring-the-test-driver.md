@@ -8,6 +8,22 @@ _**Note:** angle brackets "<>" denotes a description or list of sub-commands, th
 
 ## Overview
 
+The following is an example of the kind of output the the driver generates. 
+The annotations call out the different parts the driver outputs.
+
+    ```
+    Running array-test:                
+    Test# 1: Pass (s.empty())
+    Test# 2: Pass (s.size())
+    Test# 3: FAIL (s.max_size())
+    
+    Tests completed: 5
+    Tests passed: 5
+    Tests failed: 0
+    Tests stopped after 1 failure(s)
+    ```
+
+
 * `-s <yes, no>`: print or do not print a summary at the end of the test. The default is to print a summary.
 
 * `-f <filename>` or `-fo <filename>`: write all output to the specified file: create the file if it doesn't exist; overwrite the file if it already exists. The default is to print test results to the standard output device (which is often the console/screen).
