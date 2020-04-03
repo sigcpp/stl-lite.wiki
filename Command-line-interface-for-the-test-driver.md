@@ -70,8 +70,8 @@ The default threshold is 0. That is, by default, the driver stops when the
 first test fails.
 
 * `-f <filename>` or `-fo <filename>`: write all output to the specified 
-file, instead of writing it to the standard output device: create the file if it does not exist; overwrite the file if it already
-exists. 
+file, instead of writing it to the standard output device: create the file if 
+it does not exist; overwrite the file if it already exists. 
 
     * `<filename>` may contain the macro `$exe`, which is replaced with 
     the exeutable file's name as described in the `-ht` option.
@@ -234,9 +234,9 @@ is the default)
     The effect is the same as Example 13, except the output is written 
     to the file `test-results.txt`.
 
-15. **Show details for passed tests, do not print test summary, tolerate three failed tests:** 
+15. **Print the default header text, show details for passed tests, exclude print test summary, tolerate 3 failed tests:** 
     
-    <u>Command line:</u> `array-test.exe -p details -s no -t 3`
+    <u>Command line:</u> `array-test.exe -p details -s no -t 3` (leave out `-h yes` and `-ht "Running $exe"` because those are the defaults)
 
     ```
     Running array-test:
