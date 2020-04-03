@@ -9,7 +9,7 @@ annotations call out the different parts the driver outputs.
 
 ![Image](example-test-driver-output.png?raw=true)
 
-## Command-line options
+## Options
 
 Options may be specified in any order. Each option begins with a hyphen (`-`),
 followed by the option specifier, and then followed by the option's value.
@@ -45,7 +45,7 @@ default text. This option is ignored if header printing is turned off using
    The header text is always followed by a new line so that any output after 
    the header starts on the the line after the line containing the header.
 
-* `-p <detail, indicate, none>`: set "pass report mode", or how passed 
+* `-p <detail, indicate, none>`: set "pass-report mode", or how passed 
 tests are denoted in the output. The value should be one of the following:
 
     * `detail`: print the test number, the word `Pass`, and a "hint" that 
@@ -60,6 +60,9 @@ tests are denoted in the output. The value should be one of the following:
     * `none`: do not output anything for passed tests. This value is useful
       if test results are written to a file, possibly in a "continuous 
       integration" setting.
+
+    **Note:** A failed test is always reported in detail. Unlike passed tests, 
+    there is no option to suppress a failed test from being reported.
 
 * `-s <yes, no>`: denote if a summary of tests should or should not printed 
 when testing ends. The default action is to print a summary.
@@ -85,13 +88,20 @@ it does not exist; overwrite the file if it already exists.
 
 ## Examples
 
-For simplicity, all examples use `array-test.exe` as the executable file. In practice, 
-substitute `array-text.exe` with the actual name and path of your executable.
+This section illustrates the use the different options the test driver supports.
+A sample output from the driver is included with each example. 
 
-1. **Turn header off:** `array-test.exe -h no` (it is)
+The dots shown in the results for Examples 1 through 3 are due to `-p indicate`
+being the default pass-report mode. Examples 4 through 6 illustrate different
+pass-report modes.
+
+For simplicity, all examples use `array-test.exe` as the executable file. 
+In practice, substitute `array-text.exe` with the actual name and path of 
+your executable.
+
+1. **Turn header off:** `array-test.exe -h no`
 
     ```
-    Running array-test:
     ..........
 
     Tests completed: 10
@@ -102,6 +112,9 @@ substitute `array-text.exe` with the actual name and path of your executable.
 2. **Turn header on:** `array-test.exe -h yes` (recall that `-h yes` is the 
 default)
 
+    Note that the result for Example 1 does not contain the header text seen 
+    in the result for this example.
+
     ```
     Running array-test:
     ..........
@@ -111,7 +124,7 @@ default)
     Tests failed: 0
     ```
 
-3. **Set header text:** `array-test.exe -ht "Results of array-test"` 
+3. **Set custom header text:** `array-test.exe -ht "Results of array-test"` 
 
     ```
     Results of array-test:
@@ -140,6 +153,7 @@ default)
     ```
 
 5. **Indicate each passed test with a dot:** `array-test.exe -p indicate`
+ (recall that `-p indicate` is the default)
 
     ```
     Running array-test:
@@ -152,6 +166,9 @@ default)
 
 6. **Do not indicate passed tests:** `array-test.exe -p none`
 
+    The result from this command-line is the same as that for Example 5,
+    except the dots seen in the result for Example 5 are missing here.
+ 
     ```
     Running array-test:
 
@@ -160,14 +177,37 @@ default)
     Tests failed: 0
     ```
 
-7. **Do not print test summary:** `array-test.exe -s no`
+5. **Set header text and show details for passed tests:** 
+    
+    `array-test.exe -ht "Results of $exe" -p detail`
+
+    This example combines Examples 3 and 4, illustrating the use of multiple
+    options.
+
+    ```
+    Results of array-test:
+    Test# 1: Pass (s.empty())
+    Test# 2: Pass (s.size())
+    Test# 3: Pass (s.max_size())
+    Test# 4: Pass (p.empty())
+    Test# 5: Pass (p.size())
+    
+    Tests completed: 5
+    Tests passed: 5
+    Tests failed: 0
+    ```
+
+8. **Do not print test summary:** `array-test.exe -s no`
+
+    The result from this command-line is the same as that for Example 5,
+    except the test summary seen in the result for Example 5 is missing.
 
     ```
     Running array-test:
     ..........
     ```
 
-8. **Print test summary:** `array-test.exe -s yes` (recall that `-s yes` 
+9. **Print test summary:** `array-test.exe -s yes` (recall that `-s yes` 
 is the default)
 
     ```
@@ -179,7 +219,7 @@ is the default)
     Tests failed: 0
     ```
 
-9. **Stop if four tests fail:** `array-test.exe -t 3` (tolerate three fails)
+10. **Tolerate three failed tests:** `array-test.exe -t 3`
 
     ```
     Running array-test:
@@ -196,8 +236,11 @@ is the default)
     Tests stopped after 4 failure(s)
     ```
 
-10. **Stop after first failed test:** `array-test.exe -t 0` (recall that 
+11. **Do not tolerate any failed test:** `array-test.exe -t 0` (recall that 
 `-t 0` is the default)
+
+    Comparing the result from this command-line to that from Example 10,
+    it is seen that, here, testing stops after the first failure.
 
     ```
     Running array-test:
@@ -210,41 +253,41 @@ is the default)
     Tests stopped after 1 failure(s)
     ```
 
-11. **Write output to a file:** `array-test.exe -f $exe`
+12. **Write output to a file:** `array-test.exe -f $exe`
 
-    The output is the same as in Example 10, except the output is written 
+    The output is the same as in Example 11, except the output is written 
     to the file `array-test.out`. The output file is created if it does not
     exist; it is overwritten if it already exists.
 
     Alternative command-line for this example: `array-test.exe -fo $exe`
 
-12. **Write output to a file:** `array-test.exe -f test-results.txt`
+13. **Write output to a file:** `array-test.exe -f test-results.txt`
 
-    The effect is the same as Example 11, except the output is written 
+    The effect is the same as Example 12, except the output is written 
     to the file `test-results.txt`.
 
-13. **Append output to a file:** `array-test.exe -fa $exe`
+14. **Append output to a file:** `array-test.exe -fa $exe`
 
-    The output is the same as in Example 10, except the output is written 
-    to the file `array-test.out`. The output file is created if it does not
-    exist; it is appended to if it already exists.
+    The output is the same as in Example 11, except the output is written 
+    to the file `array-test.out`, and the file is appended to if if it 
+    already exists.
 
-14. **Append output to a file:** `array-test.exe -fa test-results.txt`
+15. **Append output to a file:** `array-test.exe -fa test-results.txt`
 
-    The effect is the same as Example 13, except the output is written 
+    The effect is the same as Example 14, except the output is written 
     to the file `test-results.txt`.
 
-15. **Print the default header text, show details for passed tests, exclude print test summary, tolerate 3 failed tests:** 
+16. **Omit header, omit pass reports, and omit summary:** 
     
-    <u>Command line:</u> `array-test.exe -p details -s no -t 3` (leave out `-h yes` and `-ht "Running $exe"` because those are the defaults)
+    `array-test.exe -h no -p none -s no`
+
+    If not tests fail, this command-line does not cause any output, and thus
+    this combination of options is generally not recommended. Nevertheless,
+    this combination can be helpful if the test driver is to be "silent" if
+    all tests pass.
+
+    The following is a possible result from this command-line if a test fails:
 
     ```
-    Running array-test:
-    Test# 1: Pass (s.empty())
-    Test# 2: FAIL (s.size())
-    Test# 3: FAIL (s.max_size())
-    Test# 4: Pass (p.empty())
-    Test# 5: FAIL (p.size())
-    Test# 6: Pass (p[0])
-    Test# 7: FAIL (p[1])
+    Test# 4: FAIL (p.size())
     ```
