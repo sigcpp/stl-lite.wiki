@@ -281,9 +281,9 @@ is the default)
     
     `array-test.exe -h no -p none -s no`
 
-    If not tests fail, this command-line does not cause any output, and thus
+    If all tests pass, this command-line does not produce any output, and thus
     this combination of options is generally not recommended. Nevertheless,
-    this combination can be helpful if the test driver is to be "silent" if
+    this combination can be helpful if the test driver is to be "silent" when
     all tests pass.
 
     The following is a possible result from this command-line if a test fails:
