@@ -85,7 +85,7 @@ exists.
 
 ## Examples
 
-All examples use `array-test.exe` as the executable file. In practice, 
+For simplicity, all examples use `array-test.exe` as the executable file. In practice, 
 substitute `array-text.exe` with the actual name and path of your executable.
 
 1. **Turn header off:** `array-test.exe -h no` (it is)
