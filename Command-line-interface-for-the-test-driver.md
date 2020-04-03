@@ -246,5 +246,5 @@ is the default)
     Test# 4: Pass (p.empty())
     Test# 5: Pass (p.size())
     Test# 6: FAIL (p[0])
-    Test# 10: FAIL (p[1])
+    Test# 7: FAIL (p[1])
     ```
