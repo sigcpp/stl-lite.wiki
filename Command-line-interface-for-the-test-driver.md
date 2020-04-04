@@ -88,7 +88,7 @@ it does not exist; overwrite the file if it already exists.
 
 ## Examples
 
-This section illustrates the use the different options the test driver supports.
+This section illustrates the use of the different options the test driver supports.
 A sample output from the driver is included with each example. 
 
 The dots shown in the results for Examples 1 through 3 are due to `-p indicate`
