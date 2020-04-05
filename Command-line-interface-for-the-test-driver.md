@@ -16,7 +16,7 @@ followed by the option specifier, and then followed by the option's value.
 The option specifier and the option's value are separated by a space. A space
 also separates options, if multiple options are specified.
 
-If an option is specified, its value should also be specified, even if the 
+If an option's specifier is used, its value should also be supplied, even if the 
 default value is desired for that option. That is, if the default value
 is desired for an option, it is better to leave out that option from the
 command line.
@@ -45,7 +45,7 @@ default text. This option is ignored if header printing is turned off using
    The header text is always followed by a new line so that any output after 
    the header starts on the the line after the line containing the header.
 
-* `-p <detail, indicate, none>`: set "pass-report mode", or how passed 
+* `-p <detail, indicate, none, auto>`: set "pass-report mode", or how passed 
 tests are denoted in the output. The value should be one of the following:
 
     * `detail`: print the test number, the word `Pass`, and a "hint" that 
@@ -54,12 +54,16 @@ tests are denoted in the output. The value should be one of the following:
       in parentheses.
 
     * `indicate`: print a dot for each passed test. Consecutive dots in the
-      output denote consecutive passing tests. This is the default pass report 
-      mode.
+      output denote consecutive passing tests. This is the default pass-report 
+      mode if `-f`, `-fo`, or `-fa` option is **not** used.
 
     * `none`: do not output anything for passed tests. This value is useful
       if test results are written to a file, possibly in a "continuous 
-      integration" setting.
+      integration" setting. This is the default pass-report mode if `-f`, `-fo`, 
+      or `-fa` option is also used.
+
+    * `auto`: Use `none` as pass-report mode if `-f`, `-fo`, or `-fa` option 
+      is also used. Otherwise, use `indicate` as the pass-report mode. 
 
     **Note:** A failed test is always reported in detail. Unlike passed tests, 
     there is no option to suppress a failed test from being reported.
@@ -153,7 +157,8 @@ default)
     ```
 
 5. **Indicate each passed test with a dot:** `array-test.exe -p indicate`
- (recall that `-p indicate` is the default)
+ (recall that `-p indicate` is the default if `-f`, `-fo`, `-fa` options are 
+not used)
 
     ```
     Running array-test:
