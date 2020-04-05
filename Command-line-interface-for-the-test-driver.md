@@ -35,7 +35,7 @@ to use the option `ht yes`.
 default text. This option is ignored if header printing is turned off using 
 `-h no`.
 
-   The header text contains the "macro" `$exe`, that macro is replaced with 
+   If the header text contains the "macro" `$exe`, that macro is replaced with 
    the name of the executable file, without the filename extension or path 
    information. For example, if the executable's path is `bin/array-test.exe`,
    the macro `$exe` is replaced with the text `array-test`.
