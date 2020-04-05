@@ -5,16 +5,18 @@
 ## Overview
 
 The following figure shows an example output the test driver generates. The 
-annotations call out the different parts the driver outputs. 
+annotations call out the different parts the driver outputs. The command-line
+options determine which parts are output as well as how those parts are output.
+They also control where the output is written.
 
 ![Image](example-test-driver-output.png?raw=true)
 
 ## Options
 
-Options may be specified in any order. Each option begins with a hyphen (`-`),
-followed by the option specifier, and then followed by the option's value.
-The option specifier and the option's value are separated by a space. A space
-also separates options, if multiple options are specified.
+Command-line options may be specified in any order. Each option begins with 
+a hyphen (`-`), followed by the option specifier, and then the option's value. 
+The option specifier and the option's value are separated by a space. 
+A space also separates options, if multiple options are specified.
 
 If an option's specifier is used, its value should also be supplied, even if the 
 default value is desired for that option. That is, if the default value
@@ -35,9 +37,8 @@ default text. This option is ignored if header printing is turned off using
 
    The header text contains the "macro" `$exe`, that macro is replaced with 
    the name of the executable file, without the filename extension or path 
-   information. For example, if the executable's path is 
-   `C:\stl-lite\array-test.exe`, the macro `$exe` is replaced with the 
-   text `array-test`.
+   information. For example, if the executable's path is `bin/array-test.exe`,
+   the macro `$exe` is replaced with the text `array-test`.
 
    The default header text is `Running $exe` (when the `-ht` option is not 
    used).
@@ -45,8 +46,9 @@ default text. This option is ignored if header printing is turned off using
    The header text is always followed by a new line so that any output after 
    the header starts on the the line after the line containing the header.
 
-* `-p <detail, indicate, none, auto>`: set "pass-report mode", or how passed 
-tests are denoted in the output. The value should be one of the following:
+* `-p <detail, indicate, none, auto>`: set "pass-report mode", or speciy
+how passed tests are denoted in the output. The value should be one of the 
+following:
 
     * `detail`: print the test number, the word `Pass`, and a "hint" that 
       identifies the actual test. Test number is just a sequence number, and
@@ -57,12 +59,10 @@ tests are denoted in the output. The value should be one of the following:
       output denote consecutive passing tests. This is the default pass-report 
       mode if `-f`, `-fo`, or `-fa` option is **not** used.
 
-    * `none`: do not output anything for passed tests. This value is useful
-      if test results are written to a file, possibly in a "continuous 
-      integration" setting. This is the default pass-report mode if `-f`, `-fo`, 
-      or `-fa` option is also used.
+    * `none`: do not output anything for passed tests. This is the default 
+       pass-report mode if `-f`, `-fo`, or `-fa` option is also used.
 
-    * `auto`: Use `none` as pass-report mode if `-f`, `-fo`, or `-fa` option 
+    * `auto`: use`none` as pass-report mode if `-f`, `-fo`, or `-fa` option 
       is also used. Otherwise, use `indicate` as the pass-report mode. 
 
     **Note:** A failed test is always reported in detail. Unlike passed tests, 
@@ -76,9 +76,9 @@ the test driver treats as acceptable ("tolerates") before stopping tests.
 The default threshold is 0. That is, by default, the driver stops when the 
 first test fails.
 
-* `-f <filename>` or `-fo <filename>`: write all output to the specified 
-file, instead of writing it to the standard output device: create the file if 
-it does not exist; overwrite the file if it already exists. 
+* `-f <filename>`: write all output to the specified file, instead of 
+writing it to the standard output device: create the file if it does not 
+exist; print an error message and exit if the file already exists. 
 
     * `<filename>` may contain the macro `$exe`, which is replaced with 
     the exeutable file's name as described in the `-ht` option.
@@ -86,22 +86,29 @@ it does not exist; overwrite the file if it already exists.
     * The default filename extension is `.out` (used if no extension is 
     included in `<filename>`). 
 
+* `-fo <filename>`: write all output to the specified file just as in the 
+`-f` option, except overwrite the file it already exists. 
+
 * `-fa <filename>`: write all output to the specified file just as in the 
 `-f` option, except append output to the file if the file already exists.
+
+**Note:** A command-line may specify only one option (`-f`, `-fo`, or `-fa`)
+to send output to a file.
+
 
 
 ## Examples
 
 This section illustrates the use of the different options the test driver supports.
-A sample output from the driver is included with each example. 
+A sample output is included/described with each example. 
 
 The dots shown in the results for Examples 1 through 3 are due to `-p indicate`
-being the default pass-report mode. Examples 4 through 6 illustrate different
-pass-report modes.
+being the default pass-report mode when results are not written to a file. 
+Examples 4 through 6 illustrate different pass-report modes.
 
 For simplicity, all examples use `array-test.exe` as the executable file. 
 In practice, substitute `array-text.exe` with the actual name and path of 
-your executable.
+your executable (say `bin/list-test.exe`).
 
 1. **Turn header off:** `array-test.exe -h no`
 
@@ -157,8 +164,8 @@ default)
     ```
 
 5. **Indicate each passed test with a dot:** `array-test.exe -p indicate`
- (recall that `-p indicate` is the default if `-f`, `-fo`, `-fa` options are 
-not used)
+ (recall that `-p indicate` is the default if `-f`, `-fo`, `-fa` options 
+are not used)
 
     ```
     Running array-test:
@@ -258,31 +265,70 @@ is the default)
     Tests stopped after 1 failure(s)
     ```
 
-12. **Write output to a file:** `array-test.exe -f $exe`
+12. **Write output to a specified file:** `array-test.exe -f results.txt`
 
-    The output is the same as in Example 11, except the output is written 
-    to the file `array-test.out`. The output file is created if it does not
-    exist; it is overwritten if it already exists.
+    Assuming the tests performed are the same as in Example 11, the driver
+    writes the following output to the file `results.txt`, but only if that
+    file does not already exist. The driver prints an error message and exits
+    if the file already exists.
 
-    Alternative command-line for this example: `array-test.exe -fo $exe`
+    The resulting file does not contain any report on passed tests because
+    `-p none` is the default when `-f`, `-fo`, or `-fa` option is used. 
 
-13. **Write output to a file:** `array-test.exe -f test-results.txt`
+    ```
+    Running array-test:
+    Test# 4: FAIL (p.size())
 
-    The effect is the same as Example 12, except the output is written 
-    to the file `test-results.txt`.
+    Tests completed: 4
+    Tests passed: 3
+    Tests failed: 1
+    Tests stopped after 1 failure(s)
+    ```
 
-14. **Append output to a file:** `array-test.exe -fa $exe`
+13. **Construct output filename from exe filename:** `array-test.exe -f $exe`
 
-    The output is the same as in Example 11, except the output is written 
-    to the file `array-test.out`, and the file is appended to if if it 
-    already exists.
+    The effect is the same as in Example 12 except `array-test.out` is
+    used as the filename. The filename extension is `.out` because no
+    extension is specified on the command-line.
 
-15. **Append output to a file:** `array-test.exe -fa test-results.txt`
+14. **Set custom filename extension:** `array-test.exe -f $exe.txt`
 
-    The effect is the same as Example 14, except the output is written 
-    to the file `test-results.txt`.
+    The effect is the same as in Example 12 except `array-test.txt` is
+    used as the filename.
 
-16. **Omit header, omit pass reports, and omit summary:** 
+15. **Omit extension from output filename:** `array-test.exe -f $exe.`
+
+    The effect is the same as in Example 12 except `array-test` is used as
+    the filename. The output filename does not have an extension because
+    the filename on the command-line ends with a dot.
+
+16. **Indicate pass reports in output file:** `array-test.exe -p indicate -f results.txt`
+
+    The effect is the same as in Example 12, except each passed test is denoted
+    with a dot.
+
+    ```
+    Running array-test:
+    ...
+    Test# 4: FAIL (p.size())
+
+    Tests completed: 4
+    Tests passed: 3
+    Tests failed: 1
+    Tests stopped after 1 failure(s)
+    ```
+
+17. **Write/overwrite output to a file:** `array-test.exe -fo results.txt`
+
+    The effect is the same as in Example 12, except the file is overwritten
+    if it already exists.
+
+18. **Write/append output to a file:** `array-test.exe -fa results.txt`
+
+    The effect is the same as in Example 12, except the file is appended to
+    if it already exists.
+
+19. **Omit header, omit pass reports, and omit summary:** 
     
     `array-test.exe -h no -p none -s no`
 
