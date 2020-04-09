@@ -13,9 +13,9 @@ They also control where the output is written.
 
 ## Options
 
-Command-line options may be specified in any order. Each option begins with 
-a hyphen (`-`), followed by the option specifier, and then the option's value. 
-The option specifier and the option's value are separated by a space. 
+Command-line options may be specified in any order. An option is a combination 
+of a "specifier" and a value, in that order. Every option specifier begins with 
+a hyphen (`-`). An option specifier and it's value are separated by a space. 
 A space also separates options, if multiple options are specified.
 
 If an option's specifier is used, its value should also be supplied, even if the 
@@ -46,7 +46,7 @@ default text. This option is ignored if header printing is turned off using
    The header text is always followed by a new line so that any output after 
    the header starts on the the line after the line containing the header.
 
-* `-p <detail, indicate, none, auto>`: set "pass-report mode", or speciy
+* `-p <detail, indicate, none, auto>`: set "pass-report mode", or specify
 how passed tests are denoted in the output. The value should be one of the 
 following:
 
