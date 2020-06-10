@@ -57,10 +57,10 @@ following:
 
     * `indicate`: print a dot for each passed test. Consecutive dots in the
       output denote consecutive passing tests. This is the default pass-report 
-      mode if `-f`, `-fo`, or `-fa` option is **not** used.
+      mode if `-fn`, `-fo`, or `-fa` option is **not** used.
 
     * `none`: do not output anything for passed tests. This is the default 
-       pass-report mode if `-f`, `-fo`, or `-fa` option is also used.
+       pass-report mode if `-fn`, `-fo`, or `-fa` option is also used.
 
     * `auto`: use`none` as pass-report mode if `-fn`, `-fo`, or `-fa` option 
       is also used. Otherwise, use `indicate` as the pass-report mode. 
@@ -87,12 +87,12 @@ exist; print an error message and exit if the file already exists.
     included in `<filename>`). 
 
 * `-fo <filename>`: write all output to the specified file just as in the 
-`-f` option, except overwrite the file it already exists. 
+`-fn` option, except overwrite the file it already exists. 
 
 * `-fa <filename>`: write all output to the specified file just as in the 
-`-f` option, except append output to the file if the file already exists.
+`-fn` option, except append output to the file if the file already exists.
 
-**Note:** A command-line may specify only one option (`-f`, `-fo`, or `-fa`)
+**Note:** A command-line may specify only one option (`-fn`, `-fo`, or `-fa`)
 to send output to a file.
 
 
@@ -285,24 +285,24 @@ is the default)
     Tests stopped after 1 failure(s)
     ```
 
-13. **Construct output filename from exe filename:** `array-test.exe -f $cmd`
+13. **Construct output filename from exe filename:** `array-test.exe -fn $cmd`
 
     The effect is the same as in Example 12 except `array-test.out` is
     used as the filename. The filename extension is `.out` because no
     extension is specified on the command-line.
 
-14. **Set custom filename extension:** `array-test.exe -f $cmd.txt`
+14. **Set custom filename extension:** `array-test.exe -fn $cmd.txt`
 
     The effect is the same as in Example 12 except `array-test.txt` is
     used as the filename.
 
-15. **Omit extension from output filename:** `array-test.exe -f $cmd.`
+15. **Omit extension from output filename:** `array-test.exe -fn $cmd.`
 
     The effect is the same as in Example 12 except `array-test` is used as
     the filename. The output filename does not have an extension because
     the filename on the command-line ends with a dot.
 
-16. **Indicate pass reports in output file:** `array-test.exe -p indicate -f results.txt`
+16. **Indicate pass reports in output file:** `array-test.exe -p indicate -fn results.txt`
 
     The effect is the same as in Example 12, except each passed test is denoted
     with a dot.
