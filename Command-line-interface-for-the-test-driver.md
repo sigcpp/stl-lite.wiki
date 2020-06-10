@@ -29,18 +29,18 @@ Angle brackets should be left out in actual usage.
     
 * `-h <yes, no>`: specify if a header should be printed at the start of a 
 test. The default is to print the header. That is, it is **not** necessary 
-to use the option `ht yes`.
+to use the option `-h yes`.
 
 * `-ht <header text>`: specify the header text to print, overriding the 
 default text. This option is ignored if header printing is turned off using 
 `-h no`.
 
-   If the header text contains the "macro" `$exe`, that macro is replaced with 
+   If the header text contains the "macro" `$cmd`, that macro is replaced with 
    the name of the executable file, without the filename extension or path 
    information. For example, if the executable's path is `bin/array-test.exe`,
-   the macro `$exe` is replaced with the text `array-test`.
+   the macro `$cmd` is replaced with the text `array-test`.
 
-   The default header text is `Running $exe` (when the `-ht` option is not 
+   The default header text is `Running $cmd` (when the `-ht` option is not 
    used).
 
    The header text is always followed by a new line so that any output after 
@@ -62,7 +62,7 @@ following:
     * `none`: do not output anything for passed tests. This is the default 
        pass-report mode if `-f`, `-fo`, or `-fa` option is also used.
 
-    * `auto`: use`none` as pass-report mode if `-f`, `-fo`, or `-fa` option 
+    * `auto`: use`none` as pass-report mode if `-fn`, `-fo`, or `-fa` option 
       is also used. Otherwise, use `indicate` as the pass-report mode. 
 
     **Note:** A failed test is always reported in detail. Unlike passed tests, 
@@ -76,12 +76,12 @@ the test driver treats as acceptable ("tolerates") before stopping tests.
 The default threshold is 0. That is, by default, the driver stops when the 
 first test fails.
 
-* `-f <filename>`: write all output to the specified file, instead of 
+* `-fn <filename>`: write all output to the specified file, instead of 
 writing it to the standard output device: create the file if it does not 
 exist; print an error message and exit if the file already exists. 
 
-    * `<filename>` may contain the macro `$exe`, which is replaced with 
-    the exeutable file's name as described in the `-ht` option.
+    * `<filename>` may contain the macro `$cmd`, which is replaced with 
+    the executable file's name as described in the `-ht` option.
 
     * The default filename extension is `.out` (used if no extension is 
     included in `<filename>`). 
@@ -146,7 +146,7 @@ default)
     Tests failed: 0
     ```
 
-    Alternative command-line for this example: `array-test.exe -ht "Results of $exe"`
+    Alternative command-line for this example: `array-test.exe -ht "Results of $cmd"`
 
 4. **Show details for passed tests:** `array-test.exe -p detail`
 
@@ -164,7 +164,7 @@ default)
     ```
 
 5. **Indicate each passed test with a dot:** `array-test.exe -p indicate`
- (recall that `-p indicate` is the default if `-f`, `-fo`, `-fa` options 
+ (recall that `-p indicate` is the default if `-fn`, `-fo`, `-fa` options 
 are not used)
 
     ```
@@ -191,7 +191,7 @@ are not used)
 
 5. **Set header text and show details for passed tests:** 
     
-    `array-test.exe -ht "Results of $exe" -p detail`
+    `array-test.exe -ht "Results of $cmd" -p detail`
 
     This example combines Examples 3 and 4, illustrating the use of multiple
     options.
@@ -265,7 +265,7 @@ is the default)
     Tests stopped after 1 failure(s)
     ```
 
-12. **Write output to a specified file:** `array-test.exe -f results.txt`
+12. **Write output to a specified file:** `array-test.exe -fn results.txt`
 
     Assuming the tests performed are the same as in Example 11, the driver
     writes the following output to the file `results.txt`, but only if that
@@ -273,7 +273,7 @@ is the default)
     if the file already exists.
 
     The resulting file does not contain any report on passed tests because
-    `-p none` is the default when `-f`, `-fo`, or `-fa` option is used. 
+    `-p none` is the default when `-fn`, `-fo`, or `-fa` option is used. 
 
     ```
     Running array-test:
@@ -285,18 +285,18 @@ is the default)
     Tests stopped after 1 failure(s)
     ```
 
-13. **Construct output filename from exe filename:** `array-test.exe -f $exe`
+13. **Construct output filename from exe filename:** `array-test.exe -f $cmd`
 
     The effect is the same as in Example 12 except `array-test.out` is
     used as the filename. The filename extension is `.out` because no
     extension is specified on the command-line.
 
-14. **Set custom filename extension:** `array-test.exe -f $exe.txt`
+14. **Set custom filename extension:** `array-test.exe -f $cmd.txt`
 
     The effect is the same as in Example 12 except `array-test.txt` is
     used as the filename.
 
-15. **Omit extension from output filename:** `array-test.exe -f $exe.`
+15. **Omit extension from output filename:** `array-test.exe -f $cmd.`
 
     The effect is the same as in Example 12 except `array-test` is used as
     the filename. The output filename does not have an extension because
