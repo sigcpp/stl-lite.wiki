@@ -40,7 +40,11 @@ default text. This option is ignored if header printing is turned off using
    information. For example, if the executable's path is `bin/array-test.exe`,
    the macro `$cmd` is replaced with the text `array-test`.
 
-   The default header text is `Running $cmd` (when the `-ht` option is not 
+   If the header text contains the macro `$suite`, that macro is replaced with 
+   the name of the test suite being run. If multiple suites are run, `$suite`
+   is replace in the header text for each suite.
+
+   The default header text is `Running $suite:` (when the `-ht` option is not 
    used).
 
    The header text is always followed by a new line so that any output after 
@@ -75,6 +79,10 @@ when testing ends. The default action is to print a summary.
 the test driver treats as acceptable ("tolerates") before stopping tests. 
 The default threshold is 0. That is, by default, the driver stops when the 
 first test fails.
+
+* `-run <list of test suites to run>`: semi-colon delimited list of the names
+of test suites to run. The default (when `-run` is not used) is to run all
+test suites defined.
 
 * `-fn <filename>`: write all output to the specified file, instead of 
 writing it to the standard output device: create the file if it does not 
