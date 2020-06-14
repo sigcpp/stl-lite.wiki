@@ -37,18 +37,19 @@ default text. This option is ignored if header printing is turned off using
 
    If the header text contains the "macro" `$cmd`, that macro is replaced with 
    the name of the executable file, without the filename extension or path 
-   information. For example, if the executable's path is `bin/array-test.exe`,
-   the macro `$cmd` is replaced with the text `array-test`.
+   information. For example, if the executable's path is `bin/stl-test.exe`,
+   the macro `$cmd` is replaced with the text `stl-test`.
 
    If the header text contains the macro `$suite`, that macro is replaced with 
    the name of the test suite being run. If multiple suites are run, `$suite`
    is replace in the header text for each suite.
 
-   The default header text is `Running $suite:` (when the `-ht` option is not 
+   The default header text is `Running $suite` (when the `-ht` option is not 
    used).
 
-   The header text is always followed by a new line so that any output after 
-   the header starts on the the line after the line containing the header.
+   The header text is always followed by a colon and a new line so that any
+   output after the header starts on the the line after the line containing
+   the header.
 
 * `-p <detail, indicate, none, auto>`: set "pass-report mode", or specify
 how passed tests are denoted in the output. The value should be one of the 
@@ -114,84 +115,92 @@ The dots shown in the results for Examples 1 through 3 are due to `-p indicate`
 being the default pass-report mode when results are not written to a file. 
 Examples 4 through 6 illustrate different pass-report modes.
 
-For simplicity, all examples use `array-test.exe` as the executable file. 
-In practice, substitute `array-text.exe` with the actual name and path of 
-your executable (say `bin/list-test.exe`).
+For simplicity, all examples use `stl-test.exe` as the executable file. 
+In practice, substitute `stl-test.exe` with the actual name and path of 
+your executable. The examples also assume a test suite named `array_test` is
+defined in the executable, and that `array_test` is the only test suite
+defined.
 
-1. **Turn header off:** `array-test.exe -h no`
+1. **Turn header off:** `stl-test.exe -h no`
 
     ```
     ..........
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 10
     Tests failed: 0
     ```
 
-2. **Turn header on:** `array-test.exe -h yes` (recall that `-h yes` is the 
-default)
+2. **Turn header on:** `stl-test.exe -h yes` (recall that `-h yes` is the 
+default and `Running $suite` is the default header text)
 
     Note that the result for Example 1 does not contain the header text seen 
     in the result for this example.
 
     ```
-    Running array-test:
+    Running array_test:
     ..........
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 10
     Tests failed: 0
     ```
 
-3. **Set custom header text:** `array-test.exe -ht "Results of array-test"` 
+3. **Set custom header text:** `stl-test.exe -ht "Results of array_test"` 
 
     ```
-    Results of array-test:
+    Results of array_test:
     ..........
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 10
     Tests failed: 0
     ```
 
-    Alternative command-line for this example: `array-test.exe -ht "Results of $cmd"`
+    Alternative command-line for this example: `stl-test.exe -ht "Results of $suite"`
 
-4. **Show details for passed tests:** `array-test.exe -p detail`
+4. **Show details for passed tests:** `stl-test.exe -p detail`
 
     ```
-    Running array-test:
+    Running array_test:
     Test# 1: Pass (s.empty())
     Test# 2: Pass (s.size())
     Test# 3: Pass (s.max_size())
     Test# 4: Pass (p.empty())
     Test# 5: Pass (p.size())
     
+    Suites run: 1
     Tests completed: 5
     Tests passed: 5
     Tests failed: 0
     ```
 
-5. **Indicate each passed test with a dot:** `array-test.exe -p indicate`
+5. **Indicate each passed test with a dot:** `stl-test.exe -p indicate`
  (recall that `-p indicate` is the default if `-fn`, `-fo`, `-fa` options 
 are not used)
 
     ```
-    Running array-test:
+    Running array_test:
     ..........
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 10
     Tests failed: 0
     ```
 
-6. **Do not indicate passed tests:** `array-test.exe -p none`
+6. **Do not indicate passed tests:** `stl-test.exe -p none`
 
     The result from this command-line is the same as that for Example 5,
     except the dots seen in the result for Example 5 are missing here.
  
     ```
-    Running array-test:
+    Running array_test:
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 10
     Tests failed: 0
@@ -199,50 +208,52 @@ are not used)
 
 5. **Set header text and show details for passed tests:** 
     
-    `array-test.exe -ht "Results of $cmd" -p detail`
+    `stl-test.exe -ht "Results of $suite" -p detail`
 
     This example combines Examples 3 and 4, illustrating the use of multiple
     options.
 
     ```
-    Results of array-test:
+    Results of array_test:
     Test# 1: Pass (s.empty())
     Test# 2: Pass (s.size())
     Test# 3: Pass (s.max_size())
     Test# 4: Pass (p.empty())
     Test# 5: Pass (p.size())
     
+    Suites run: 1
     Tests completed: 5
     Tests passed: 5
     Tests failed: 0
     ```
 
-8. **Do not print test summary:** `array-test.exe -s no`
+8. **Do not print test summary:** `stl-test.exe -s no`
 
     The result from this command-line is the same as that for Example 5,
     except the test summary seen in the result for Example 5 is missing.
 
     ```
-    Running array-test:
+    Running array_test:
     ..........
     ```
 
-9. **Print test summary:** `array-test.exe -s yes` (recall that `-s yes` 
+9. **Print test summary:** `stl-test.exe -s yes` (recall that `-s yes` 
 is the default)
 
     ```
-    Running array-test:
+    Running array_test:
     ..........
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 10
     Tests failed: 0
     ```
 
-10. **Tolerate three failed tests:** `array-test.exe -t 3`
+10. **Tolerate three failed tests:** `stl-test.exe -t 3`
 
     ```
-    Running array-test:
+    Running array_test:
     ...
     Test# 4: FAIL (p.size())
     Test# 5: FAIL (s.size())
@@ -250,30 +261,59 @@ is the default)
     Test# 9: FAIL (p[0])
     Test# 10: FAIL (p[1])
 
+    Suites run: 1
     Tests completed: 10
     Tests passed: 6
     Tests failed: 4
     Tests stopped after 4 failure(s)
     ```
 
-11. **Do not tolerate any failed test:** `array-test.exe -t 0` (recall that 
+11. **Do not tolerate any failed test:** `stl-test.exe -t 0` (recall that 
 `-t 0` is the default)
 
     Comparing the result from this command-line to that from Example 10,
     it is seen that, here, testing stops after the first failure.
 
     ```
-    Running array-test:
+    Running array_test:
     ...
     Test# 4: FAIL (p.size())
 
+    Suites run: 1
     Tests completed: 4
     Tests passed: 3
     Tests failed: 1
     Tests stopped after 1 failure(s)
     ```
 
-12. **Write output to a specified file:** `array-test.exe -fn results.txt`
+12. **Run only some test suites:** `stl-test.exe -run list_test;string_test`
+
+    Just for this example, assume the executable defines many test suites including
+    two with the names `list_test` and `string_test`. This command-line causes only
+    the suites named in the `-run` option to be run.
+
+    ```
+    Running list_test:
+    .....
+
+    Tests completed: 5
+    Tests passed: 5
+    Tests failed: 0
+
+    Running string_test:
+    .........
+
+    Tests completed: 9
+    Tests passed: 9
+    Tests failed: 0
+
+    Suites run: 2
+    Tests completed: 14
+    Tests passed: 14
+    Tests failed: 0
+    ```
+
+13. **Write output to a specified file:** `stl-test.exe -fn results.txt`
 
     Assuming the tests performed are the same as in Example 11, the driver
     writes the following output to the file `results.txt`, but only if that
@@ -284,61 +324,63 @@ is the default)
     `-p none` is the default when `-fn`, `-fo`, or `-fa` option is used. 
 
     ```
-    Running array-test:
+    Running array_test:
     Test# 4: FAIL (p.size())
 
+    Suites run: 1
     Tests completed: 4
     Tests passed: 3
     Tests failed: 1
     Tests stopped after 1 failure(s)
     ```
 
-13. **Construct output filename from exe filename:** `array-test.exe -fn $cmd`
+14. **Construct output filename from exe filename:** `stl-test.exe -fn $cmd`
 
-    The effect is the same as in Example 12 except `array-test.out` is
+    The effect is the same as in Example 13 except `stl-test.out` is
     used as the filename. The filename extension is `.out` because no
     extension is specified on the command-line.
 
-14. **Set custom filename extension:** `array-test.exe -fn $cmd.txt`
+15. **Set custom filename extension:** `stl-test.exe -fn $cmd.txt`
 
-    The effect is the same as in Example 12 except `array-test.txt` is
+    The effect is the same as in Example 13 except `stl-test.txt` is
     used as the filename.
 
-15. **Omit extension from output filename:** `array-test.exe -fn $cmd.`
+16. **Omit extension from output filename:** `stl-test.exe -fn $cmd.`
 
-    The effect is the same as in Example 12 except `array-test` is used as
+    The effect is the same as in Example 13 except `stl-test` is used as
     the filename. The output filename does not have an extension because
     the filename on the command-line ends with a dot.
 
-16. **Indicate pass reports in output file:** `array-test.exe -p indicate -fn results.txt`
+17. **Indicate pass reports in output file:** `stl-test.exe -p indicate -fn results.txt`
 
-    The effect is the same as in Example 12, except each passed test is denoted
+    The effect is the same as in Example 13, except each passed test is denoted
     with a dot.
 
     ```
-    Running array-test:
+    Running array_test:
     ...
     Test# 4: FAIL (p.size())
 
+    Suites run: 1
     Tests completed: 4
     Tests passed: 3
     Tests failed: 1
     Tests stopped after 1 failure(s)
     ```
 
-17. **Write/overwrite output to a file:** `array-test.exe -fo results.txt`
+18. **Write/overwrite output to a file:** `stl-test.exe -fo results.txt`
 
-    The effect is the same as in Example 12, except the file is overwritten
+    The effect is the same as in Example 13, except the file is overwritten
     if it already exists.
 
-18. **Write/append output to a file:** `array-test.exe -fa results.txt`
+19. **Write/append output to a file:** `stl-test.exe -fa results.txt`
 
-    The effect is the same as in Example 12, except the file is appended to
+    The effect is the same as in Example 13, except the file is appended to
     if it already exists.
 
-19. **Omit header, omit pass reports, and omit summary:** 
+20. **Omit header, omit pass reports, and omit summary:** 
     
-    `array-test.exe -h no -p none -s no`
+    `stl-test.exe -h no -p none -s no`
 
     If all tests pass, this command-line does not produce any output, and thus
     this combination of options is generally not recommended. Nevertheless,
